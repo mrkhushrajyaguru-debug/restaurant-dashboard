@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Route Admin | Restaurant Dashboard</title>
+  <meta name="description" content="Admin dashboard UI for the Spice Route restaurant, built with CSS Grid, Flexbox, CSS variables and animations.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+  <!-- Styles: components, layout, animations -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Loaded in <head> so the saved theme is applied before the page is painted -->
+  <script src="js/theme-switcher.js"></script>
+</head>
+
+<body class="dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar dashboard__sidebar" aria-label="Dashboard navigation">
+    <a class="sidebar__brand" href="#overview">
+      <img class="sidebar__logo" src="images/logo.svg" alt="" width="40" height="40">
+      <span class="sidebar__brand-text">Spice Route <span class="sidebar__brand-sub">Admin</span></span>
+    </a>
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+        <li class="sidebar__item"><a class="sidebar__link sidebar__link--active" href="#overview" aria-current="page"><span class="sidebar__icon" aria-hidden="true">📊</span>Overview</a></li>
+        <li class="sidebar__item"><a class="sidebar__link" href="#sales"><span class="sidebar__icon" aria-hidden="true">📈</span>Sales</a></li>
+        <li class="sidebar__item"><a class="sidebar__link" href="#orders"><span class="sidebar__icon" aria-hidden="true">🧾</span>Orders</a></li>
+        <li class="sidebar__item"><a class="sidebar__link" href="#bookings"><span class="sidebar__icon" aria-hidden="true">📅</span>Bookings</a></li>
+        <li class="sidebar__item"><a class="sidebar__link" href="#dishes"><span class="sidebar__icon" aria-hidden="true">🍽️</span>Dishes</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar__card">
+      <p class="sidebar__card-title">Party order today</p>
+      <p class="sidebar__card-text">Birthday · 60 guests · 7:30 PM</p>
+    </div>
+  </aside>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar dashboard__topbar">
+    <div class="topbar__title-group">
+      <h1 class="topbar__title">Dashboard</h1>
+    
+    </div>
+    <form class="search topbar__search" role="search" action="#">
+      <label class="search__label" for="search">Search</label>
+      <input class="search__input" id="search" type="search" placeholder="Search orders, dishes…">
+    </form>
+    <div class="topbar__actions">
+      <button class="theme-switcher" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <span class="theme-switcher__icon" aria-hidden="true"></span>
+        <span class="theme-switcher__text">Dark</span>
+      </button>
+      <div class="profile" aria-label="Signed in as Restaurant Manager">
+        <span class="profile__avatar" aria-hidden="true">SR</span>
+        <span class="profile__name">Manager</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN (widgets grid) ================= -->
+  <main class="widgets dashboard__main" id="main" tabindex="-1">
+
+    <!-- KPI stat cards -->
+    <section class="widgets__stats" id="overview" aria-label="Today's overview">
+      <article class="stat-card stat-card--revenue">
+        <p class="stat-card__label">Today's Revenue</p>
+        <p class="stat-card__value">₹18,450</p>
+        <p class="stat-card__trend" data-trend="up">12% vs yesterday</p>
+      </article>
+      <article class="stat-card stat-card--orders">
+        <p class="stat-card__label">Orders</p>
+        <p class="stat-card__value">126</p>
+        <p class="stat-card__trend" data-trend="up">8% vs yesterday</p>
+      </article>
+      <article class="stat-card stat-card--bookings">
+        <p class="stat-card__label">Table Bookings</p>
+        <p class="stat-card__value">34</p>
+        <p class="stat-card__trend" data-trend="down">3% vs yesterday</p>
+      </article>
+      <article class="stat-card stat-card--customers">
+        <p class="stat-card__label">New Customers</p>
+        <p class="stat-card__value">22</p>
+        <p class="stat-card__trend" data-trend="up">5% vs yesterday</p>
+      </article>
+    </section>
+
+    <!-- Weekly sales bar chart (CSS Grid + CSS variables) -->
+    <section class="panel widgets__sales" id="sales" aria-labelledby="sales-title">
+      <header class="panel__header">
+        <h2 class="panel__title" id="sales-title">Weekly Sales</h2>
+        <span class="panel__badge">This week</span>
+      </header>
+      <ul class="chart" aria-label="Sales per day in rupees">
+        <li class="chart__bar" style="--value: 62" data-value="₹12.4k"><span class="chart__day">Mon</span></li>
+        <li class="chart__bar" style="--value: 55" data-value="₹11.0k"><span class="chart__day">Tue</span></li>
+        <li class="chart__bar" style="--value: 70" data-value="₹14.0k"><span class="chart__day">Wed</span></li>
+        <li class="chart__bar" style="--value: 66" data-value="₹13.2k"><span class="chart__day">Thu</span></li>
+        <li class="chart__bar chart__bar--today" style="--value: 92" data-value="₹18.4k"><span class="chart__day">Fri</span></li>
+        <li class="chart__bar" style="--value: 100" data-value="₹20.0k"><span class="chart__day">Sat</span></li>
+        <li class="chart__bar" style="--value: 96" data-value="₹19.2k"><span class="chart__day">Sun</span></li>
+      </ul>
+    </section>
+
+    <!-- Orders by category donut (conic-gradient) -->
+    <section class="panel widgets__category" aria-labelledby="category-title">
+      <header class="panel__header">
+        <h2 class="panel__title" id="category-title">Orders by Category</h2>
+      </header>
+      <div class="donut" style="--dosa: 55; --pavbhaji: 25; --pulav: 20;" role="img" aria-label="Dosa 55 percent, Pav Bhaji 25 percent, Pulav 20 percent">
+        <span class="donut__center"><strong class="donut__total">126</strong> orders</span>
+      </div>
+      <ul class="legend">
+        <li class="legend__item legend__item--dosa">Dosa <span class="legend__value">55%</span></li>
+        <li class="legend__item legend__item--pavbhaji">Pav Bhaji <span class="legend__value">25%</span></li>
+        <li class="legend__item legend__item--pulav">Pulav <span class="legend__value">20%</span></li>
+      </ul>
+    </section>
+
+    <!-- Recent orders table -->
+    <section class="panel widgets__orders" id="orders" aria-labelledby="orders-title">
+      <header class="panel__header">
+        <h2 class="panel__title" id="orders-title">Recent Orders</h2>
+        <a class="panel__link" href="#orders">View all</a>
+      </header>
+      <table class="table">
+        <thead class="table__head">
+          <tr>
+            <th class="table__cell" scope="col">Order</th>
+            <th class="table__cell" scope="col">Customer</th>
+            <th class="table__cell" scope="col">Items</th>
+            <th class="table__cell" scope="col">Amount</th>
+            <th class="table__cell" scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody class="table__body">
+          <tr class="table__row">
+            <td class="table__cell" data-label="Order">#1048</td>
+            <td class="table__cell" data-label="Customer">Rohan Shah</td>
+            <td class="table__cell" data-label="Items">Masala Dosa ×2, Butter Pav Bhaji</td>
+            <td class="table__cell" data-label="Amount">₹280</td>
+            <td class="table__cell" data-label="Status"><span class="badge badge--preparing">Preparing</span></td>
+          </tr>
+          <tr class="table__row">
+            <td class="table__cell" data-label="Order">#1047</td>
+            <td class="table__cell" data-label="Customer">Priya Patel</td>
+            <td class="table__cell" data-label="Items">Cheese Mysore Masala Dosa</td>
+            <td class="table__cell" data-label="Amount">₹160</td>
+            <td class="table__cell" data-label="Status"><span class="badge badge--served">Served</span></td>
+          </tr>
+          <tr class="table__row">
+            <td class="table__cell" data-label="Order">#1046</td>
+            <td class="table__cell" data-label="Customer">Amit Desai</td>
+            <td class="table__cell" data-label="Items">Shahi Special Pulav, Extra Bun ×2</td>
+            <td class="table__cell" data-label="Amount">₹220</td>
+            <td class="table__cell" data-label="Status"><span class="badge badge--pending">Pending</span></td>
+          </tr>
+          <tr class="table__row">
+            <td class="table__cell" data-label="Order">#1045</td>
+            <td class="table__cell" data-label="Customer">Neha Joshi</td>
+            <td class="table__cell" data-label="Items">Jain Pav Bhaji, Plain Dosa</td>
+            <td class="table__cell" data-label="Amount">₹190</td>
+            <td class="table__cell" data-label="Status"><span class="badge badge--served">Served</span></td>
+          </tr>
+          <tr class="table__row">
+            <td class="table__cell" data-label="Order">#1044</td>
+            <td class="table__cell" data-label="Customer">Karan Mehta</td>
+            <td class="table__cell" data-label="Items">Matka Dosa, Cheese Pulav</td>
+            <td class="table__cell" data-label="Amount">₹360</td>
+            <td class="table__cell" data-label="Status"><span class="badge badge--cancelled">Cancelled</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Today's bookings -->
+    <section class="panel widgets__bookings" id="bookings" aria-labelledby="bookings-title">
+      <header class="panel__header">
+        <h2 class="panel__title" id="bookings-title">Today's Bookings</h2>
+        <span class="panel__badge">5 tables</span>
+      </header>
+      <ul class="booking-list">
+        <li class="booking-list__item">
+          <span class="booking-list__time">1:00 PM</span>
+          <span class="booking-list__name">Mehta family <span class="booking-list__guests">6 guests</span></span>
+          <span class="badge badge--served">Seated</span>
+        </li>
+        <li class="booking-list__item">
+          <span class="booking-list__time">7:00 PM</span>
+          <span class="booking-list__name">Rohan Shah <span class="booking-list__guests">4 guests</span></span>
+          <span class="badge badge--preparing">Confirmed</span>
+        </li>
+        <li class="booking-list__item">
+          <span class="booking-list__time">7:30 PM</span>
+          <span class="booking-list__name">Birthday party <span class="booking-list__guests">60 guests</span></span>
+          <span class="badge badge--pending">Pending</span>
+        </li>
+        <li class="booking-list__item">
+          <span class="booking-list__time">8:00 PM</span>
+          <span class="booking-list__name">Priya Patel <span class="booking-list__guests">2 guests</span></span>
+          <span class="badge badge--preparing">Confirmed</span>
+        </li>
+        <li class="booking-list__item">
+          <span class="booking-list__time">9:00 PM</span>
+          <span class="booking-list__name">Office team <span class="booking-list__guests">12 guests</span></span>
+          <span class="badge badge--preparing">Confirmed</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Popular dishes image gallery (CSS Grid) -->
+    <section class="panel widgets__dishes" id="dishes" aria-labelledby="dishes-title">
+      <header class="panel__header">
+        <h2 class="panel__title" id="dishes-title">Popular Dishes</h2>
+        <span class="panel__badge">This week</span>
+      </header>
+      <ul class="gallery">
+        <li class="gallery__item gallery__item--featured">
+          <img class="gallery__image" src="images/dosa.png" alt="Masala dosa with chutney and sambar" width="400" height="300" loading="lazy">
+          <span class="gallery__caption">Masala Dosa <span class="gallery__count">312 sold</span></span>
+        </li>
+        <li class="gallery__item">
+          <img class="gallery__image" src="images/pav bhaji.png" alt="Butter pav bhaji" width="400" height="300" loading="lazy">
+          <span class="gallery__caption">Butter Pav Bhaji <span class="gallery__count">204 sold</span></span>
+        </li>
+        <li class="gallery__item">
+          <img class="gallery__image" src="images/signatur dosa.png" alt="Mysore masala cone dosa" width="400" height="300" loading="lazy">
+          <span class="gallery__caption">Mysore Masala <span class="gallery__count">158 sold</span></span>
+        </li>
+        <li class="gallery__item">
+          <img class="gallery__image" src="images/pulav.png" alt="Shahi special pulav" width="400" height="300" loading="lazy">
+          <span class="gallery__caption">Shahi Pulav <span class="gallery__count">97 sold</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Kitchen progress (CSS variables drive bar widths) -->
+    <section class="panel widgets__kitchen" aria-labelledby="kitchen-title">
+      <header class="panel__header">
+        <h2 class="panel__title" id="kitchen-title">Daily Targets</h2>
+      </header>
+      <ul class="progress-list">
+        <li class="progress-list__item" style="--progress: 92">
+          <span class="progress-list__label">Revenue target <span class="progress-list__value">92%</span></span>
+          <span class="progress-list__track"><span class="progress-list__fill"></span></span>
+        </li>
+        <li class="progress-list__item" style="--progress: 76">
+          <span class="progress-list__label">Orders target <span class="progress-list__value">76%</span></span>
+          <span class="progress-list__track"><span class="progress-list__fill"></span></span>
+        </li>
+        <li class="progress-list__item" style="--progress: 58">
+          <span class="progress-list__label">Tables booked <span class="progress-list__value">58%</span></span>
+          <span class="progress-list__track"><span class="progress-list__fill"></span></span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer dashboard__footer">
+    <p class="footer__text">&copy; 2026 Spice Route Admin · Demo dashboard with sample data · Week 5 project by Khush Rajyaguru</p>
+  </footer>
+</body>
+</html>

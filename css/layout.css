@@ -1,0 +1,224 @@
+/* =====================================================================
+   layout.css – dashboard layout with CSS Grid and Flexbox (mobile-first)
+   ---------------------------------------------------------------------
+   Base = phones. Enhanced with min-width media queries:
+     ≥ 700px   tablets   – 2-column widget grid, real table
+     ≥ 1000px  laptops   – fixed sidebar + content
+     ≥ 1300px  desktops  – 3-column widget grid
+   ===================================================================== */
+
+/* ---------- Page layout: CSS Grid with named areas ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "sidebar"
+    "topbar"
+    "main"
+    "footer";
+  min-height: 100vh;
+}
+.dashboard__sidebar { grid-area: sidebar; }
+.dashboard__topbar  { grid-area: topbar; }
+.dashboard__main    { grid-area: main; }
+.dashboard__footer  { grid-area: footer; }
+
+/* ---------- Sidebar (horizontal bar on phones): Flexbox ---------- */
+.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.sidebar__brand { display: flex; align-items: center; gap: 0.6rem; }
+.sidebar__nav { flex: 1 1 100%; }
+.sidebar__list { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.sidebar__link { display: flex; align-items: center; gap: 0.5rem; }
+.sidebar__card { display: none; }               /* extra card only when there is room */
+
+/* ---------- Top bar: Flexbox ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1rem;
+}
+.topbar__search { order: 3; flex: 1 1 100%; }   /* search drops to its own row on phones */
+.topbar__actions { display: flex; align-items: center; gap: 0.8rem; }
+.profile { display: flex; align-items: center; gap: 0.5rem; }
+.profile__name { display: none; }
+
+/* ---------- Widgets: the main CSS Grid ---------- */
+.widgets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "stats"
+    "sales"
+    "category"
+    "orders"
+    "bookings"
+    "dishes"
+    "kitchen";
+  gap: calc(var(--spacing-unit) * 1.2);
+  padding: var(--spacing-unit);
+  align-content: start;
+}
+.widgets__stats    { grid-area: stats; }
+.widgets__sales    { grid-area: sales; }
+.widgets__category { grid-area: category; }
+.widgets__orders   { grid-area: orders; }
+.widgets__bookings { grid-area: bookings; }
+.widgets__dishes   { grid-area: dishes; }
+.widgets__kitchen  { grid-area: kitchen; }
+
+/* stat cards: 1 column on very small phones, 2×2 from 360px, 4 in a row from 1000px */
+.widgets__stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--spacing-unit) * 1.2);
+}
+@media (min-width: 360px) {
+  .widgets__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* panel header: title left, badge/link right */
+.panel { display: grid; gap: 1rem; align-content: start; }
+.panel__header { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+
+/* bar chart: 7 equal grid columns, bars grow from the bottom */
+.chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: clamp(0.4rem, 2vw, 1.1rem);
+  min-height: 210px;
+  padding: 2.2rem 0.3rem 1.8rem;
+}
+/* the chart grows to fill the panel when its row is taller */
+.widgets__sales { grid-template-rows: auto 1fr; }
+
+/* donut + legend */
+.widgets__category { justify-items: center; }
+.widgets__category .panel__header { justify-self: stretch; }
+.donut, .donut__center { display: grid; place-items: center; }
+.donut__center { align-content: center; }
+.legend { display: grid; gap: 0.5rem; width: 100%; max-width: 260px; }
+.legend__item { display: flex; align-items: center; }
+
+/* table → stacked cards on phones (labels come from data-label) */
+.table__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.table__body { display: grid; gap: 0.8rem; }
+.table__row {
+  display: grid;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 0.4rem 0.2rem;
+}
+.table__cell { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0.7rem; text-align: right; }
+.table__body .table__cell::before { content: attr(data-label); font-weight: 600; color: var(--color-text-muted); text-align: left; }
+.table__row:not(:last-child) .table__cell { border-bottom: 0; }
+
+/* booking list rows */
+.booking-list { display: grid; }
+.booking-list__item {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* image gallery: 2 columns on phones, featured image spans both */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 130px;
+  gap: 0.8rem;
+}
+.gallery__item--featured { grid-column: span 2; grid-row: span 2; }
+/* if the last item would sit alone, let it span two columns (advanced selector) */
+.gallery__item:last-child:nth-child(even) { grid-column: span 2; }
+
+/* progress bars */
+.progress-list { display: grid; gap: 1.1rem; }
+.progress-list__item { display: grid; gap: 0.4rem; }
+.progress-list__label { display: flex; justify-content: space-between; }
+
+/* =====================================================================
+   Tablet ≥ 700px
+   ===================================================================== */
+@media (min-width: 700px) {
+  .widgets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "stats    stats"
+      "sales    sales"
+      "category bookings"
+      "orders   orders"
+      "dishes   dishes"
+      "kitchen  kitchen";
+    padding: calc(var(--spacing-unit) * 1.5);
+  }
+
+  .topbar__search { order: 0; flex: 0 1 320px; }
+  .profile__name { display: inline; }
+
+  /* real table layout again */
+  .table__head { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: table-header-group; }
+  .table__body { display: table-row-group; }
+  .table__row { display: table-row; border: 0; }
+  .table__cell { display: table-cell; text-align: left; padding: 0.7rem 0.6rem; }
+  .table__body .table__cell::before { content: none; }
+  .table__row:not(:last-child) .table__cell { border-bottom: 1px solid var(--color-border); }
+
+  /* gallery: 4 columns – featured item 2×2, the others fill the right side */
+  .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 130px; }
+}
+
+/* =====================================================================
+   Laptop ≥ 1000px – fixed sidebar
+   ===================================================================== */
+@media (min-width: 1000px) {
+  .dashboard {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-areas:
+      "sidebar topbar"
+      "sidebar main"
+      "sidebar footer";
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .sidebar {
+    position: sticky; top: 0;
+    height: 100vh;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 2rem;
+    padding: 1.5rem 1rem;
+  }
+  .sidebar__nav { flex: 1 1 auto; }
+  .sidebar__list { flex-direction: column; flex-wrap: nowrap; gap: 0.3rem; }
+  .sidebar__card { display: block; }
+
+  .widgets__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .topbar { padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 10; }
+}
+
+/* =====================================================================
+   Desktop ≥ 1300px – 3-column widget grid
+   ===================================================================== */
+@media (min-width: 1300px) {
+  .widgets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "stats  stats  stats"
+      "sales  sales  category"
+      "orders orders bookings"
+      "dishes dishes kitchen";
+  }
+}

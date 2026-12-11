@@ -1,0 +1,331 @@
+/* =====================================================================
+   main.css – theme variables, base styles and BEM components
+   ---------------------------------------------------------------------
+   Methodology: BEM (Block__Element--Modifier)
+   Blocks: .dashboard .sidebar .topbar .search .theme-switcher .profile
+           .widgets .stat-card .panel .chart .donut .legend .table .badge
+           .booking-list .gallery .progress-list .footer .skip-link
+   Sections:
+     1. CSS variables (light + dark theme)
+     2. Base / reset
+     3. Sidebar
+     4. Top bar, search, theme switcher, profile
+     5. Stat cards
+     6. Panels, chart, donut, legend
+     7. Table & badges
+     8. Booking list, gallery, progress bars
+     9. Footer & helpers
+   Layout lives in layout.css, motion in animations.css.
+   ===================================================================== */
+
+/* ---------- 1. CSS variables ---------- */
+:root {
+  /* colour scheme – light */
+  --color-primary: #b3261e;          /* Spice Route chilli red */
+  --color-primary-soft: #fde8e6;
+  --color-accent: #f2a33a;           /* saffron */
+  --color-bg: #f6f3ef;
+  --color-surface: #ffffff;
+  --color-surface-alt: #faf7f2;
+  --color-text: #1f1a17;
+  --color-text-muted: #6b6259;
+  --color-border: #ece5dc;
+  --color-sidebar: #2b1a12;
+  --color-sidebar-text: #f3e9df;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-info: #2563eb;
+  --color-danger: #dc2626;
+
+  /* chart colours */
+  --chart-dosa: #b3261e;
+  --chart-pavbhaji: #f2a33a;
+  --chart-pulav: #2f7d32;
+
+  /* spacing, shape, type */
+  --spacing-unit: 1rem;
+  --radius: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 4px 16px rgba(43, 26, 18, 0.07);
+  --shadow-hover: 0 12px 28px rgba(43, 26, 18, 0.14);
+  --font-main: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --sidebar-width: 250px;
+
+  /* motion */
+  --speed: 0.3s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* dark theme: only colour variables change */
+[data-theme="dark"] {
+  --color-primary: #f87171;
+  --color-primary-soft: #3b1515;
+  --color-bg: #14100d;
+  --color-surface: #1f1814;
+  --color-surface-alt: #2a211b;
+  --color-text: #f3ece6;
+  --color-text-muted: #b5a99d;
+  --color-border: #3a2e25;
+  --color-sidebar: #0d0a08;
+  --chart-dosa: #f87171;
+  --chart-pulav: #4ade80;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+/* ---------- 2. Base / reset ---------- */
+*,
+*::before,
+*::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+a { color: var(--color-primary); }
+
+::selection { background: var(--color-accent); color: #1f1a17; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------- 3. Sidebar ---------- */
+.sidebar {
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+  padding: var(--spacing-unit);
+}
+.sidebar__brand { color: var(--color-sidebar-text); text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+.sidebar__brand-sub { color: var(--color-accent); font-weight: 600; }
+.sidebar__link {
+  position: relative;
+  color: var(--color-sidebar-text);
+  text-decoration: none; font-weight: 500;
+  padding: 0.6rem 0.9rem; border-radius: 10px;
+  white-space: nowrap;
+}
+/* active indicator drawn with a pseudo-element */
+.sidebar__link::before {
+  content: "";
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 4px; border-radius: 4px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+}
+.sidebar__link:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.08); color: var(--color-accent); }
+.sidebar__link--active { background: rgba(242, 163, 58, 0.15); color: var(--color-accent); }
+.sidebar__link:is(:hover, :focus-visible, .sidebar__link--active)::before { transform: scaleY(1); }
+.sidebar__card {
+  padding: 1rem; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+}
+.sidebar__card-title { font-weight: 700; }
+.sidebar__card-text { font-size: 0.85rem; opacity: 0.95; }
+
+/* ---------- 4. Top bar, search, theme switcher, profile ---------- */
+.topbar { background: var(--color-surface); border-bottom: 1px solid var(--color-border); padding: var(--spacing-unit); }
+.topbar__title { font-size: 1.5rem; }
+.topbar__date { color: var(--color-text-muted); font-size: 0.85rem; }
+
+.search__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.search__input {
+  width: 100%; min-height: 44px; padding: 0.6rem 1rem 0.6rem 2.6rem;
+  font: 400 0.95rem var(--font-main); color: var(--color-text);
+  background: var(--color-surface-alt) no-repeat 0.9rem center / 18px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+  border: 2px solid var(--color-border); border-radius: var(--radius-pill);
+}
+.search__input::placeholder { color: var(--color-text-muted); }
+/* :focus-within on the form highlights the whole search block */
+.search:focus-within .search__input { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 4px rgba(242, 163, 58, 0.25); }
+
+.theme-switcher {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 42px; padding: 0.45rem 0.9rem;
+  font: 600 0.85rem var(--font-main);
+  color: var(--color-primary); background: var(--color-primary-soft);
+  border: 2px solid transparent; border-radius: 10px; cursor: pointer;
+}
+.theme-switcher:hover { border-color: var(--color-primary); }
+/* CSS-only moon / sun icon */
+.theme-switcher__icon { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset -5px -3px 0 0 currentColor; }
+[data-theme="dark"] .theme-switcher__icon { background: currentColor; box-shadow: 0 0 0 2px currentColor; transform: scale(0.7); }
+
+.profile__avatar {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--color-primary); color: #fff; font-weight: 700; font-size: 0.85rem;
+}
+.profile__name { font-weight: 600; }
+
+/* ---------- 5. Stat cards ---------- */
+.stat-card {
+  position: relative; overflow: hidden;
+  padding: 1.2rem 1.3rem;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+/* coloured corner circle using ::after; colour comes from a per-card variable */
+.stat-card::after {
+  content: "";
+  position: absolute; right: -30px; top: -30px;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--card-color); opacity: 0.14;
+}
+.stat-card--revenue   { --card-color: var(--color-primary); }
+.stat-card--orders    { --card-color: var(--color-accent); }
+.stat-card--bookings  { --card-color: var(--color-info); }
+.stat-card--customers { --card-color: var(--color-success); }
+.stat-card__label { color: var(--color-text-muted); font-size: 0.85rem; font-weight: 500; }
+.stat-card__value { font-size: 1.8rem; font-weight: 700; color: var(--card-color); line-height: 1.3; }
+.stat-card__trend { font-size: 0.8rem; font-weight: 600; }
+/* attribute selectors decide the arrow and colour of the trend */
+.stat-card__trend[data-trend="up"]   { color: var(--color-success); }
+.stat-card__trend[data-trend="down"] { color: var(--color-danger); }
+.stat-card__trend[data-trend="up"]::before   { content: "▲ "; }
+.stat-card__trend[data-trend="down"]::before { content: "▼ "; }
+
+/* ---------- 6. Panels, chart, donut, legend ---------- */
+.panel {
+  padding: 1.2rem 1.3rem;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  min-width: 0;
+}
+.panel__title { font-size: 1.05rem; }
+.panel__badge {
+  padding: 0.15rem 0.7rem; border-radius: var(--radius-pill);
+  font-size: 0.75rem; font-weight: 600;
+  background: var(--color-primary-soft); color: var(--color-primary);
+}
+.panel__link { font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.panel__link:hover { text-decoration: underline; }
+
+/* bar chart: bar height comes from the --value variable set in the HTML */
+.chart__bar {
+  position: relative;
+  height: calc(var(--value) * 1%);
+  background: linear-gradient(to top, var(--color-accent), color-mix(in srgb, var(--color-accent) 60%, #fff));
+  border-radius: 8px 8px 4px 4px;
+}
+.chart__bar--today { background: linear-gradient(to top, var(--color-primary), var(--color-accent)); }
+.chart__day {
+  position: absolute; left: 50%; bottom: -1.6rem; transform: translateX(-50%);
+  font-size: 0.75rem; color: var(--color-text-muted);
+}
+/* tooltip built from the data-value attribute with attr() */
+.chart__bar::after {
+  content: attr(data-value);
+  position: absolute; left: 50%; top: -2rem; transform: translate(-50%, 6px);
+  padding: 0.1rem 0.45rem; border-radius: 6px;
+  font-size: 0.7rem; font-weight: 600; white-space: nowrap;
+  background: var(--color-text); color: var(--color-surface);
+  opacity: 0; pointer-events: none;
+}
+.chart__bar:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* donut chart: conic-gradient driven by three CSS variables */
+.donut {
+  --dosa-end: calc(var(--dosa) * 1%);
+  --pav-end: calc((var(--dosa) + var(--pavbhaji)) * 1%);
+  width: min(190px, 70%); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(
+    var(--chart-dosa) 0 var(--dosa-end),
+    var(--chart-pavbhaji) var(--dosa-end) var(--pav-end),
+    var(--chart-pulav) var(--pav-end) 100%
+  );
+}
+.donut__center {
+  width: 64%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 0.8rem; color: var(--color-text-muted); text-align: center;
+}
+.donut__total { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--color-text); }
+.legend__item { font-size: 0.85rem; }
+.legend__item::before {
+  content: ""; display: inline-block;
+  width: 12px; height: 12px; margin-right: 0.45rem; border-radius: 3px; vertical-align: middle;
+  background: var(--legend-color);
+}
+.legend__item--dosa     { --legend-color: var(--chart-dosa); }
+.legend__item--pavbhaji { --legend-color: var(--chart-pavbhaji); }
+.legend__item--pulav    { --legend-color: var(--chart-pulav); }
+.legend__value { font-weight: 700; margin-left: auto; }
+
+/* ---------- 7. Table & badges ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.table__cell { padding: 0.7rem 0.6rem; text-align: left; }
+.table__head .table__cell {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--color-text-muted); border-bottom: 2px solid var(--color-border);
+}
+.table__row:not(:last-child) .table__cell { border-bottom: 1px solid var(--color-border); }
+/* zebra stripes with :nth-child */
+.table__row:nth-child(even) { background: var(--color-surface-alt); }
+.table__row:hover { background: var(--color-primary-soft); }
+.table__cell:first-child { font-weight: 600; color: var(--color-primary); }
+
+.badge {
+  display: inline-block; padding: 0.2rem 0.7rem; border-radius: var(--radius-pill);
+  font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  color: var(--badge-color); background: color-mix(in srgb, var(--badge-color) 14%, transparent);
+}
+.badge--served    { --badge-color: var(--color-success); }
+.badge--preparing { --badge-color: var(--color-info); }
+.badge--pending   { --badge-color: var(--color-warning); }
+.badge--cancelled { --badge-color: var(--color-danger); }
+
+/* ---------- 8. Booking list, gallery, progress bars ---------- */
+.booking-list__item { padding: 0.65rem 0; }
+.booking-list__item:not(:last-child) { border-bottom: 1px dashed var(--color-border); }
+/* :has() – highlight a booking row that contains a pending badge */
+.booking-list__item:has(.badge--pending) {
+  background: color-mix(in srgb, var(--color-warning) 8%, transparent);
+  border-radius: 10px; padding-inline: 0.6rem;
+}
+.booking-list__time { font-weight: 700; font-size: 0.85rem; color: var(--color-primary); }
+.booking-list__name { font-weight: 500; }
+.booking-list__guests { display: block; font-size: 0.78rem; color: var(--color-text-muted); }
+
+.gallery__item { position: relative; overflow: hidden; border-radius: 12px; background: var(--color-surface-alt); }
+.gallery__image { width: 100%; height: 100%; object-fit: cover; }
+/* caption overlay with a gradient pseudo-element background */
+.gallery__caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.6rem 0.8rem 0.6rem;
+  color: #fff; font-weight: 600; font-size: 0.9rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+.gallery__count { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.9; }
+
+.progress-list__label { font-size: 0.88rem; font-weight: 500; }
+.progress-list__value { font-weight: 700; color: var(--color-primary); }
+.progress-list__track { display: block; height: 10px; border-radius: var(--radius-pill); background: var(--color-surface-alt); border: 1px solid var(--color-border); overflow: hidden; }
+.progress-list__fill {
+  display: block; height: 100%;
+  width: calc(var(--progress) * 1%);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: inherit;
+}
+
+/* ---------- 9. Footer & helpers ---------- */
+.footer { padding: 1rem; text-align: center; font-size: 0.8rem; color: var(--color-text-muted); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  padding: 0.6rem 1rem; border-radius: 8px;
+  background: var(--color-primary); color: #fff; text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }

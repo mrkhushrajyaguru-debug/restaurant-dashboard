@@ -1,0 +1,113 @@
+/* =====================================================================
+   animations.css – keyframes, transitions, hover & focus effects
+   ---------------------------------------------------------------------
+   1. Keyframes
+   2. Entrance animations (staggered with :nth-child)
+   3. Chart & progress animations
+   4. Transitions (theme change + interactive elements)
+   5. Hover & focus effects
+   6. Reduced-motion support
+   ===================================================================== */
+
+/* ---------- 1. Keyframes ---------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes growUp {                 /* bar chart */
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes growRight {              /* progress bars */
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes spinIn {                 /* donut chart */
+  from { opacity: 0; transform: rotate(-120deg) scale(0.7); }
+  to   { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes pulse {                  /* pending status */
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+}
+
+/* ---------- 2. Entrance animations ---------- */
+.sidebar { animation: slideInLeft 0.6s var(--ease) backwards; }
+.topbar  { animation: fadeInUp 0.5s var(--ease) backwards; }
+
+.stat-card,
+.panel { animation: fadeInUp 0.6s var(--ease) backwards; }
+
+/* stagger: each stat card / panel starts a little later */
+.stat-card:nth-child(2) { animation-delay: 0.08s; }
+.stat-card:nth-child(3) { animation-delay: 0.16s; }
+.stat-card:nth-child(4) { animation-delay: 0.24s; }
+.widgets > .panel:nth-child(2) { animation-delay: 0.25s; }
+.widgets > .panel:nth-child(3) { animation-delay: 0.32s; }
+.widgets > .panel:nth-child(4) { animation-delay: 0.39s; }
+.widgets > .panel:nth-child(5) { animation-delay: 0.46s; }
+.widgets > .panel:nth-child(6) { animation-delay: 0.53s; }
+.widgets > .panel:nth-child(7) { animation-delay: 0.60s; }
+
+/* ---------- 3. Chart & progress animations ---------- */
+.chart__bar {
+  transform-origin: bottom;
+  animation: growUp 0.8s var(--ease) backwards;
+  animation-delay: calc(0.4s + var(--i, 0) * 0.07s);
+}
+/* --i gives every bar its own delay (advanced selector + variable) */
+.chart__bar:nth-child(1) { --i: 1; }
+.chart__bar:nth-child(2) { --i: 2; }
+.chart__bar:nth-child(3) { --i: 3; }
+.chart__bar:nth-child(4) { --i: 4; }
+.chart__bar:nth-child(5) { --i: 5; }
+.chart__bar:nth-child(6) { --i: 6; }
+.chart__bar:nth-child(7) { --i: 7; }
+
+.donut { animation: spinIn 0.9s var(--ease) 0.35s backwards; }
+
+.progress-list__fill { transform-origin: left; animation: growRight 1s var(--ease) 0.7s backwards; }
+
+.badge--pending { animation: pulse 1.8s ease-in-out infinite; }
+
+/* ---------- 4. Transitions ---------- */
+/* smooth light ↔ dark change */
+body, .sidebar, .topbar, .stat-card, .panel, .table__row, .search__input,
+.booking-list__item, .progress-list__track, .donut__center {
+  transition: background-color var(--speed) ease, color var(--speed) ease,
+              border-color var(--speed) ease, box-shadow var(--speed) ease;
+}
+.stat-card, .panel { transition: transform var(--speed) var(--ease), box-shadow var(--speed) ease, background-color var(--speed) ease, border-color var(--speed) ease; }
+.sidebar__link, .theme-switcher, .panel__link { transition: background-color var(--speed) ease, color var(--speed) ease, border-color var(--speed) ease; }
+.sidebar__link::before { transition: transform var(--speed) var(--ease); }
+.chart__bar::after { transition: opacity 0.2s ease, transform 0.2s ease; }
+.chart__bar { transition: filter 0.2s ease; }
+.gallery__image { transition: transform 0.5s var(--ease); }
+.theme-switcher__icon { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background-color 0.5s ease; }
+
+/* ---------- 5. Hover & focus effects ---------- */
+.stat-card:hover,
+.panel:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+.chart__bar:hover { filter: brightness(1.12) saturate(1.2); }
+
+.gallery__item:hover .gallery__image,
+.gallery__item:focus-within .gallery__image { transform: scale(1.08); }
+
+.theme-switcher:hover .theme-switcher__icon { transform: rotate(-30deg); }
+[data-theme="dark"] .theme-switcher:hover .theme-switcher__icon { transform: rotate(90deg) scale(0.7); }
+
+/* ---------- 6. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
